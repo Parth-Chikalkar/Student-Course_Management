@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form method="post">
+<h1>Sorry You cant chnage PRN Number of the student, If you want to change it, delete the student and add a new one with the correct PRN    
+</h1>
+        <input required type="text" name="name" placeholder="Name" value="<%= student.Name %>">
+        <input required type="email" name="email" placeholder="Email" value="<%= student.EMAIL %>">
+        <input required type="number" name="age" placeholder="Age" value="<%= student.AGE %>">
+        <button type="submit">Update Student</button>
+    </form>
+    
+</body>
+</html>

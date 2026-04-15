@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>View Courses</h1>
+    <table border="1" cellpadding="10" cellspacing="0">
+        <thead>
+            <tr>
+                <th>Course Code</th>
+                <th>Course Name</th>
+                <th>Course Duration</th>
+                <th>Edit Course</th>
+                <th>Delete Course</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% courses.forEach(course => { %>
+                <tr>
+                    <td><%= course.COURSE_ID %></td>
+                    <td><%= course.COURSE_NAME %></td>
+                    <td><%= course.COURSE_DURATION %></td>
+                    <td><form action="/admin/edit-course/<%= course.COURSE_ID %>" method="GET"><button type="submit">Edit</button></form></td>
+                    <td><form action="/admin/delete-course/<%= course.COURSE_ID %>" method="GET"><button type="submit">Delete</button></form></td>
+                </tr>
+            <% }) %>
+        </tbody>
+</body>
+</html>

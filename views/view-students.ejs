@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>View Students</h1>
+    <table border="1" cellpadding="10" cellspacing="0">
+        <thead>
+            <tr>
+                <th>PRN</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Age</th>
+                <th>Delete</th>
+                <th>Edit</th>
+                <th>Details</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% students.forEach(student => { %>
+                <tr>
+                    <td><%= student.PRN %></td>
+                    <td><%= student.Name %></td>
+                    <td><%= student.EMAIL %></td>
+                    <td><%= student.AGE %></td>
+                    <td> <form action="/admin/delete-student/<%= student.PRN %>" method="POST" style="display:inline;">
+    <button type="submit" style="color:red; text-decoration: underline; border:none; background:none; cursor:pointer;">
+      Delete
+    </button>
+  </form></td>
+                    <td><form action="/admin/edit-student/<%= student.PRN %>" method="get" style="display:inline;">
+    <button type="submit" style="color:blue; text-decoration: underline; border:none; background:none; cursor:pointer;">
+      Edit
+    </button></td>
+                    <td><form action="/admin/student-details/<%= student.PRN %>" method="POST" style="display:inline;">
+    <button type="submit" style="color:green; text-decoration: underline; border:none; background:none; cursor:pointer;">
+      Details
+    </button></td>
+                </tr>
+            <% }) %>
+        </tbody>
+
+</body>
+</html>

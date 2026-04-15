@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <h1>My Applied Courses</h1>
+    <table border="1">
+        <thead>
+            <tr>
+                
+                <th>Course Name</th>
+                <th>Course Duration</th>
+                <th>Discontinue</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% courses.forEach(course => { %>
+                <tr>
+                    
+                    <td><%= course.COURSE_NAME %></td>
+                    <td><%= course.COURSE_DURATION %></td>
+                    <td><form action="/student/discontinue-course/<%= course.COURSE_ID %>" method="GET"><button type="submit">Discontinue</button></form></td>
+                </tr>
+            <% }) %>
+        </tbody>
+</body>
+</html>

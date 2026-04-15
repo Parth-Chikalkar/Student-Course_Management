@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <h1>Edit Course</h1>
+    <h1>Cannot Update Course Id </h1>
+    <form method="post" action="/admin/edit-course/<%= course.COURSE_ID %>">
+        <input required type="text" name="name" placeholder="Course Name" value="<%= course.COURSE_NAME %>">
+        <input type="text" name="duration" placeholder="Course Duration" value="<%= course.COURSE_DURATION %>">
+        <button type="submit">Update Course</button>
+    </form>
+</body>
+</html>
