@@ -32,35 +32,53 @@ app.get('/login',(req,res)=>{
    res.render('login.ejs');
 })
 
-app.post('/login',(req,res)=>{
-
+app.post('/login', (req, res) => {
     try {
-        const {username, password,role} = req.body;
-    // Admin Check 
-        if(username === 'admin' && password === 'admin123' && role === 'admin'){
+        const { username, password, role } = req.body;
+
+        if (username === 'admin' && password === 'admin123' && role === 'admin') {
             res.cookie("LoggedIn", "true", { httpOnly: true });
             res.cookie("username", username, { httpOnly: true });
             res.cookie("role", "admin", { httpOnly: true });
-            res.redirect('/');
-        }
-      // Student Check  
-        else if (password === 'student123' && role === 'student'){
-            res.cookie("LoggedIn", "true", { httpOnly: true });
-            res.cookie("username", username, { httpOnly: true });
-            res.cookie("role", "student", { httpOnly: true });
 
-            res.redirect('/');
+            return res.redirect('/');
         }
-        else{
-            res.send('Invalid credentials. Please try again.');
+
+        if (role === 'student' && password === 'student123') {
+
+            const query = "SELECT Name FROM STUDENT WHERE PRN = ?";
+
+            con.query(query, [username], (err, result) => {
+
+ 
+                if (err) {
+                    console.log("DB Error:", err);
+                    return res.status(500).send("Database error");
+                }
+
+
+                if (result.length === 0) {
+                    return res.send("Student not found");
+                }
+
+                res.cookie("LoggedIn", "true", { httpOnly: true });
+                res.cookie("username", username, { httpOnly: true });
+                res.cookie("role", "student", { httpOnly: true });
+
+                return res.redirect('/');
+            });
+
+            return; 
         }
+
+   
+        return res.send('Invalid credentials. Please try again.');
 
     } catch (error) {
         console.log('Error during login:', error);
-        res.status(500).send('An error occurred during login. Please try again later.');
+        return res.status(500).send('An error occurred during login.');
     }
-    
-})
+});
 
 //==================================================================Admin Functionalites ==============================================//
 
@@ -332,7 +350,19 @@ app.get('/student/apply-course/:id',authenticate,(req,res)=>{
 try {
     const id = req.params.id;
     const username = req.cookies.username;
-    const query = "INSERT INTO ENROLLMENT (PRN , C_ID) VALUES (?,?);";
+    const checkerQuery = "SELECT * FROM ENROLLMENT WHERE PRN = ? AND C_ID = ?";
+    con.query(checkerQuery,[username,id],(err,rs)=>{
+        if(err){
+            console.log('Error checking enrollment:', err);
+            res.status(500).send(err.message);
+        }
+        if(rs.length >0){
+            return res.send('You have already applied for this course.');
+
+        }
+        else{
+
+             const query = "INSERT INTO ENROLLMENT (PRN , C_ID) VALUES (?,?);";
     con.query(query,[username,id],(err,result)=>{
         if(err){
             console.log('Error applying for course:', err);
@@ -343,6 +373,9 @@ try {
             res.redirect('/');
         }
     })
+        }
+    })
+   
     
     
 } catch (error) {
@@ -355,12 +388,13 @@ try {
 app.get('/student/my-applied-courses/:id',authenticate,(req,res)=>{
     try {
         const username = req.params.id;
-        const query = "SELECT c.COURSE_NAME, c.COURSE_DURATION FROM COURSE c JOIN ENROLLMENT e ON c.COURSE_ID = e.C_ID WHERE e.PRN = ?";
+        const query = "SELECT c.COURSE_NAME, c.COURSE_DURATION , c.COURSE_ID FROM COURSE c JOIN ENROLLMENT e ON c.COURSE_ID = e.C_ID WHERE e.PRN = ?";
         con.query(query, [username], (err, result) => {
             if (err) {
                 console.log('Error fetching my courses:', err);
                 res.status(500).send('An error occurred while fetching my courses. Please try again later.');
             } else {
+                
                 res.render('my-applied-courses.ejs', { courses: result });
             }
         });
@@ -370,11 +404,72 @@ app.get('/student/my-applied-courses/:id',authenticate,(req,res)=>{
     }
 })
 
+//==================Discontinue a Course ==================//
+app.get('/student/discontinue-course/:id',authenticate,(req,res)=>{
+    try {
+        const courseId = req.params.id;
+        const username = req.cookies.username;
+        const query = "DELETE FROM ENROLLMENT WHERE PRN = ? AND C_ID = ?";
+        con.query(query,[username,courseId],(err,result)=>{
+            if(err){
+                console.log('Error discontinuing course:', err);
+                res.status(500).send(err.message);
+            }
+            else{
+                console.log('Course discontinued successfully!');
+                res.redirect('/');
+            }
+        })
+
+    } catch (error) {
+        
+        console.log('Error discontinuing course:', error);
+        res.status(500).send('An error occurred while discontinuing the course. Please try again later.');
+    }
+})
+
+//==================Logout Route ==================//
+app.get('/logout',(req,res)=>{
+    res.clearCookie('LoggedIn');
+    res.clearCookie('username');
+    res.clearCookie('role');
+    res.redirect('/login');
+})
+
+//==================Student Details Route ==================//
 
 
+app.get('/admin/student-details/:PRN',authenticate,(req,res)=>{
+    try {
+    const query = "SELECT * FROM STUDENT WHERE PRN = ?";
+    con.query(query,[req.params.PRN],(err,rs)=>{
+        if(err){
+            console.log('Error fetching student details:', err);    
+            res.status(500).send(err.message);
+        }
+        else{
+            const query2 = "SELECT c.COURSE_NAME ,c.COURSE_DURATION FROM COURSE c JOIN ENROLLMENT e ON c.COURSE_ID = e.C_ID WHERE e.PRN = ?;";
+            con.query(query2, [req.params.PRN], (err, courses) => {
+                if (err) {
+                    console.log('Error fetching enrolled courses:', err);
+                    res.status(500).send('An error occurred while fetching enrolled courses. Please try again later.');
+                } else {
+                    res.render('view-details.ejs', { student: rs[0], courses: courses });
+                }
+            });
+        }
+    })
+     
+        
+    } catch (error) {
 
 
+        console.log('Error fetching student details:', error);
+        res.status(500).send('An error occurred while fetching student details. Please try again later.');
 
+        
+    }
+})
 
 
 

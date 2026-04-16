@@ -13,12 +13,16 @@
  <a href="/admin/add-student">Add Student</a>
  <a href="/admin/add-course">Add Course</a>
     <a href="/admin/view-courses">View Courses</a>
+    <a href="/logout">Logout</a>
+    
+
     </div>
     <% } else { %>
         <div style="display: flex; flex-direction: column; gap: 10px;">
             <h1>Welcome, <%= username %></h1>
             <a href="/student/view-courses">View Courses</a>
             <a href="/student/my-applied-courses/<%= username %>">My Applied Courses</a>
+            <a href="/logout">Logout</a>
         </div>
     <% } %>
    

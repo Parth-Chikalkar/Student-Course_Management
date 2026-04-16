@@ -34,11 +34,12 @@
                     <td><form action="/admin/edit-student/<%= student.PRN %>" method="get" style="display:inline;">
     <button type="submit" style="color:blue; text-decoration: underline; border:none; background:none; cursor:pointer;">
       Edit
-    </button></td>
-                    <td><form action="/admin/student-details/<%= student.PRN %>" method="POST" style="display:inline;">
+    </button> </form></td>
+                    <td><form action="/admin/student-details/<%= student.PRN %>" method="get" style="display:inline;">
     <button type="submit" style="color:green; text-decoration: underline; border:none; background:none; cursor:pointer;">
       Details
-    </button></td>
+    </button> </form></td>
+                    
                 </tr>
             <% }) %>
         </tbody>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Student Details</h1>
+    <p>Name: <%= student.NAME %></p>
+    <p>PRN: <%= student.PRN %></p>
+    <p>Email: <%= student.EMAIL %></p>
+    <p>Age: <%= student.AGE %></p>
+    <Details>
+    <summary>Enrolled Courses</summary>
+    <ul>
+        <% courses.forEach(course => { %>
+            <li><%= course.COURSE_NAME %> - Duration: <%= course.COURSE_DURATION %></li>
+        <% }) %>
+
+    </Details>
+    
+</body>
+</html>
